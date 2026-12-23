@@ -3,25 +3,105 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --bg: 250 247 242;            /* #FAF7F2 warm alabaster */
+  --surface: 255 255 255;       /* #FFFFFF crisp card surface */
+  --surface-muted: 242 237 228; /* #F2EDE4 tonal band */
+  --ink: 27 38 50;              /* #1B2632 deep slate navy */
+  --ink-secondary: 71 85 100;   /* #475564 readable body copy */
+  --ink-muted: 100 114 128;     /* #647280 subtle metadata */
+  --line: 219 212 200;          /* #DBD4C8 warm hairline border */
+  --accent: 194 98 10;          /* #C2620A rich warm amber */
+  --accent-hover: 162 79 6;     /* #A24F06 deeper amber */
+  --accent-ink: 255 255 255;    /* #FFFFFF text on accent */
+  --teal: 15 118 110;           /* #0F766E secondary status tone */
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+.dark {
+  --bg: 15 22 30;               /* #0F161E rich midnight slate */
+  --surface: 22 32 43;          /* #16202B elevated card surface */
+  --surface-muted: 29 41 54;    /* #1D2936 tonal band */
+  --ink: 244 239 230;           /* #F4EFE6 warm off-white */
+  --ink-secondary: 194 204 214; /* #C2CCD6 comfortable body copy */
+  --ink-muted: 140 154 168;     /* #8C9AA8 subtle metadata */
+  --line: 43 57 73;             /* #2B3949 cool slate hairline */
+  --accent: 245 158 11;         /* #F59E0B warm amber on dark */
+  --accent-hover: 251 191 36;   /* #FBBF24 bright amber hover */
+  --accent-ink: 15 22 30;       /* #0F161E dark text on amber */
+  --teal: 45 212 191;           /* #2DD4BF soft teal */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.2);
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-line/80 bg-surface shadow-card transition-all duration-200;
+  }
+
+  .surface-card-interactive {
+    @apply surface-card hover:-translate-y-0.5 hover:border-line hover:shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-accent-ink active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/30 hover:bg-surface-muted active:translate-y-0;
+  }
+
+  .tag-chip {
+    @apply inline-flex items-center rounded-lg border border-line/80 bg-surface-muted/80 px-2.5 py-1 font-mono text-xs font-medium text-ink-secondary;
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

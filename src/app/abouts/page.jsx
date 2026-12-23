@@ -1,118 +1,76 @@
-'use client'
-import AnimatedText from '@/components/AnimatedText'
-import Head from 'next/head'
-import React, { useRef } from 'react'
-import { motion } from 'framer-motion'
-import Image from 'next/image'
-import arrow from '../../../public/icons/down_arrow.gif'
-import SKills from '@/components/SKills'
-import Experience from '@/components/Experience'
-import Education from '@/components/Education'
-import { useThemeContext } from '../context/theme'
+'use client';
 
-const Page = () => {
-    const text = {
-        initial: {
-            opacity: 0
-        },
-        animate: {
-            opacity: 1,
-            transition: {
-                delay: 0.5,
-            }
-        }
-    }
+import React, { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { FiDownload, FiArrowDown } from 'react-icons/fi';
+import AnimatedText from '@/components/AnimatedText';
+import SKills from '@/components/SKills';
+import Experience from '@/components/Experience';
+import Education from '@/components/Education';
+import Achievements from '@/components/Achievements';
+import { PROFILE } from '@/data/portfolio';
 
-    const skillsRef = useRef()
-    const scrollToSkills = () => {
-        if (skillsRef.current) {
-            skillsRef.current.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+const SECTION_LINKS = [
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
+  { href: '#achievements', label: 'Achievements' },
+];
 
+export default function AboutPage() {
+  const skillsRef = useRef(null);
 
-    const { theme } = useThemeContext()
+  return (
+    <main className="container-shell pb-10 pt-10 sm:pt-16">
+      {/* Intro */}
+      <section className="border-b border-line/80 pb-14 sm:pb-16">
+        <p className="section-eyebrow mb-3">About</p>
+        <AnimatedText
+          text="Engineering dependable software from API contract to production."
+          className="max-w-4xl text-3xl leading-[1.12] sm:text-5xl"
+        />
 
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.14 }}
+          className="mt-7 max-w-3xl space-y-4 text-base leading-relaxed text-ink-secondary sm:text-lg"
+        >
+          {PROFILE.summaryParagraphs.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </motion.div>
 
-    return (
-        <>
-            <Head>
-                <title>Prashant | About</title>
-                <meta name="description" content="--" />
-            </Head>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={PROFILE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            download="Prashant_Sharma_Resume.pdf"
+            className="btn-primary"
+          >
+            <FiDownload className="h-4 w-4" />
+            Download Resume
+          </a>
+          <div className="flex flex-wrap items-center gap-2 pl-1">
+            {SECTION_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center gap-1 rounded-lg border border-line/80 bg-surface px-3.5 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-ink/30 hover:text-ink"
+              >
+                {link.label}
+                <FiArrowDown className="h-3 w-3 text-ink-muted" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <main className={`  h-full w-full flex flex-col items-center justify-center p-5 pt-[15vh] mt-[5rem] ${!theme ? 'bg-[#2c3e50] text-white' : ''}
-             sm:pt-5 
-             md:pt-[6rem]
-             
-            `}>
-                <AnimatedText
-                    className={`
-                        text-5xl text-center 
-                        sm:!text-xl
-                        md:!text-6xl
-                        lg:text-8xl
-    ${!theme ? 'text-[#f7f1e3]' : ''}
-  `}
-                    text="Let Me Tell You More About Me"
-                />
-
-
-                <motion.p
-                    variants={text}
-                    initial="initial"
-                    animate="animate"
-                    className='text-xl text-center font-normal mt-3 p-4 
-                    sm:text-left sm:pb-0 sm:!text-[1.2rem]
-                    md:text-[1.4rem] md:pt-9
-                    lg:text-[1.5rem] lg:pt-12
-                    ' >
-
-                    Hello! I'm Prashant Sharma, a passionate web developer with a knack for turning ideas into interactive and efficient web applications. My journey in the world of web development has equipped me with a diverse skill set that spans both front-end and back-end technologies. I take pride in creating seamless digital experiences that not only look great but also function flawlessly.
-                </motion.p>
-
-                <motion.p
-                    variants={text}
-                    initial="initial"
-                    animate="animate"
-                    className='text-xl text-center font-normal mt-3 p-4 
-                    sm:text-left sm:pb-0 sm:!text-[1.2rem]
-                    md:text-[1.4rem] md:pt-9
-                    lg:text-[1.5rem] lg:pt-12
-                    ' >
-                    I have a strong affinity for problem-solving, and I enjoy tackling algorithmic challenges on platforms like LeetCode and GeeksforGeeks. Whether it's optimizing code or finding elegant solutions to complex problems, I'm always up for the challenge.
-
-                </motion.p>
-
-
-
-                <Image src={arrow}
-                    onClick={scrollToSkills}
-                    className={`h-[3rem] w-[3rem] mt-[5rem] hover:cursor-pointer ${!theme ? 'bg-white rounded-full' : ''}
-                    sm:hidden
-                    md:h-[5rem] md:w-[5rem] md:hidden 
-                    lg:h-[6.5rem] lg:w-[6.5rem] lg:hidden
-
-                    `}
-                />
-
-                {/* ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */}
-
-                <SKills skillsRef={skillsRef} />
-
-                {/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */}
-
-
-                <Experience />
-
-                {/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */}
-
-
-                {/* <Education/> */}
-
-            </main>
-        </>
-    )
+      <SKills skillsRef={skillsRef} />
+      <Experience />
+      <Education />
+      <Achievements />
+    </main>
+  );
 }
-
-export default Page;

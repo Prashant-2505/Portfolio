@@ -1,224 +1,239 @@
-'use client'
+'use client';
+
 import Link from 'next/link';
-import React, { useContext, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { BsLinkedin, BsGithub, BsSunFill, BsMoonStarsFill } from 'react-icons/bs';
+import { SiHackerrank, SiLeetcode } from 'react-icons/si';
+import { HiOutlineMenuAlt3, HiOutlineX } from 'react-icons/hi';
+import { AnimatePresence, motion } from 'framer-motion';
 import Logo from './Logo';
-import { usePathname, useRouter } from 'next/navigation';
-import { BsLinkedin, BsGithub, BsFillSunFill, BsFillMoonStarsFill } from 'react-icons/bs'
-import { SiHackerrank, SiLeetcode } from 'react-icons/si'
-import { GiHamburgerMenu } from 'react-icons/gi'
-import { AiOutlineClose } from 'react-icons/ai'
-import { motion } from 'framer-motion'
 import { useThemeContext } from '@/app/context/theme';
+import { PROFILE } from '@/data/portfolio';
 
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/abouts', label: 'About' },
+  { href: '/project', label: 'Projects' },
+];
 
-
-
-const CustomLink = ({ href, title, className }) => {
-    const path = usePathname()
-    const { theme, setTheme } = useThemeContext();
-
-    return (
-
-        <Link href={href}>
-            <href className={`${className} relative group`}>
-                {title}
-                <span
-                    className={`h-[1px] inline-block w-0 ${theme ? 'bg-[#2c3e50]' : 'bg-white'} absolute left-0 -bottom-0.5 group-hover:w-full transition-width ease duration-300 ${path === href ? 'w-full' : 'w-0'}`}
-                >
-                    &nbsp;
-                </span>
-
-            </href>
-        </Link>
-    );
-}
-
-
-
-const CustomMobileLink = ({ href, title, className, toggle }) => {
-    const path = usePathname()
-    const { theme, setTheme } = useThemeContext();
-    const router = useRouter()
-
-    const handleClick = () => {
-        toggle()
-        router.push(href)
-    }
-
-    return (
-
-        <button onClick={() => handleClick()}>
-            <href className={`${className} relative group mxy-3 ${theme ? 'text-[#2c3e50]':'text-[#f7f1e3]'}`}>
-                {title}
-                <span
-                    className={`h-[1px] inline-block w-0 ${theme ? 'bg-[#2c3e50]' : 'bg-white'} absolute left-0 -bottom-0.5 group-hover:w-full transition-width ease duration-300 ${path === href ? 'w-full' : 'w-0'}`}
-                >
-                    &nbsp;
-                </span>
-            </href>
-        </button>
-    );
-}
-
+const SOCIAL_ICONS = {
+  LinkedIn: BsLinkedin,
+  GitHub: BsGithub,
+  LeetCode: SiLeetcode,
+  HackerRank: SiHackerrank,
+};
 
 const Navbar = () => {
-    const { theme, setTheme } = useThemeContext()
-    const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname();
+  const { isDark, mounted, toggleTheme } = useThemeContext();
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    const handleClick = () => {
-        setIsOpen(!isOpen)
-    }
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    return (
-        <header className={`w-full  px-32 py-9 font-medium flex items-center justify-between fixed top-0 z-20  ${theme ? 'bg-[#f7f1e3] text-[#2c3e50]' : 'bg-[#2c3e50] text-[#f7f1e3]'}  `}>
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
-            <button
-                onClick={handleClick}
-                className='  flex-col justify-center items-center gap-1 cursor-pointer hidden lg:block'>
-                {isOpen ? <AiOutlineClose /> : <GiHamburgerMenu />}
-            </button>
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-200 ${
+        scrolled
+          ? 'border-b border-line/80 bg-bg/90 shadow-nav backdrop-blur-md'
+          : 'border-b border-transparent bg-bg/80 backdrop-blur-sm'
+      }`}
+    >
+      <div className="container-shell flex h-20 items-center justify-between gap-4">
+        <Logo />
 
-            {/* // pc view */}
-            <div className=" w-full flex justify-between items-center lg:hidden">
-                <nav>
-                    <CustomLink className='mr-4' href="/" title="Home" />
-                    <CustomLink className='mx-4' href="/abouts" title="About" />
-                    <CustomLink className='ml-4' href="/project" title="Projects" />
-                </nav>
+        {/* Desktop navigation */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                  active ? 'text-ink' : 'text-ink-secondary hover:bg-surface-muted/80 hover:text-ink'
+                }`}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent"
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
 
+        {/* Desktop actions */}
+        <div className="hidden items-center gap-2 md:flex">
+          <div className="mr-1 flex items-center gap-1 border-r border-line/80 pr-3">
+            {PROFILE.socials.map((social) => {
+              const Icon = SOCIAL_ICONS[social.name];
+              return (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.name}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-secondary transition-colors duration-200 hover:bg-surface-muted hover:text-ink"
+                >
+                  {Icon ? <Icon className="h-[17px] w-[17px]" /> : null}
+                </a>
+              );
+            })}
+          </div>
 
-                <nav className='flex items-center justify-center gap-3 flex-wrap'>
-                    <motion.a
-                        whileHover={{ y: -3 }}
-                        whileTap={{ scale: 0.9 }}
-                        href='https://www.linkedin.com/in/prashant-sharma-ab9b0a209/'
-                        target='_blank'
-                        className='text-3xl text-blue-500'
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={mounted && isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={mounted && isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line/80 bg-surface text-ink-secondary transition-all duration-200 hover:border-ink/30 hover:text-accent"
+          >
+            {mounted && isDark ? (
+              <BsSunFill className="h-4 w-4" />
+            ) : (
+              <BsMoonStarsFill className="h-4 w-4" />
+            )}
+          </button>
+
+          <a
+            href={PROFILE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 inline-flex h-9 items-center justify-center rounded-lg bg-ink px-3.5 text-xs font-semibold text-bg transition-colors duration-200 hover:bg-accent hover:text-accent-ink"
+          >
+            Resume
+          </a>
+        </div>
+
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={mounted && isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line/80 bg-surface text-ink-secondary transition-colors hover:text-accent"
+          >
+            {mounted && isDark ? (
+              <BsSunFill className="h-4 w-4" />
+            ) : (
+              <BsMoonStarsFill className="h-4 w-4" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line/80 bg-surface text-ink transition-colors hover:bg-surface-muted"
+          >
+            {isOpen ? (
+              <HiOutlineX className="h-5 w-5" />
+            ) : (
+              <HiOutlineMenuAlt3 className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 top-20 z-30 bg-ink/25 backdrop-blur-[2px] md:hidden"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="absolute inset-x-0 top-20 z-40 border-b border-line bg-bg px-5 pb-6 pt-4 shadow-card-hover md:hidden"
+            >
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                {NAV_LINKS.map((item) => {
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        active
+                          ? 'bg-surface-muted text-ink'
+                          : 'text-ink-secondary hover:bg-surface-muted/60 hover:text-ink'
+                      }`}
                     >
-                        <BsLinkedin />
-                    </motion.a>
-                    <motion.a
-                        whileHover={{ y: -3 }}
-                        whileTap={{ scale: 0.9 }}
-                        href='https://github.com/Prashant-2505'
-                        target='_blank'
-                        className='text-3xl'
-                    >
-                        <BsGithub />
-                    </motion.a>
+                      <span>{item.label}</span>
+                      {active && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                    </Link>
+                  );
+                })}
+              </nav>
 
-                    <motion.a
-                        whileHover={{ y: -3 }}
-                        whileTap={{ scale: 0.9 }}
-                        href='https://leetcode.com/prashant_71200/'
-                        target='_blank'
-                        className='text-3xl text-yellow-500'
-                    >
-                        < SiLeetcode />
-                    </motion.a>
-
-                    <motion.a
-                        whileHover={{ y: -3 }}
-                        whileTap={{ scale: 0.9 }}
-                        href='https://www.hackerrank.com/sharmaprashant23'
-                        target='_blank'
-                        className='text-3xl text-green-500'
-                    >
-                        < SiHackerrank />
-                    </motion.a>
-
-                    <motion.a
-                        whileHover={{ y: -3 }}
-                        whileTap={{ scale: 0.9 }}
-                        target='_blank'
-                        className={`text-3xl ${theme ? 'text-[#2c3e50]' : 'text-[#f7f1e3]'} cursor-pointer ml-9`}
-                        onClick={() => setTheme(prevTheme => !prevTheme)}
-                    >
-                        {theme ? <BsFillSunFill /> : <BsFillMoonStarsFill />}
-
-                    </motion.a>
-
-                </nav>
-            </div>
-
-            {/* ..mobile view */}
-
-            {isOpen ?
-                <motion.div
-                 initial={{opacity:0}}
-                 animate={{opacity:1}}
-                className=" min-w-[70vw] flex flex-col  justify-between items-center fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 bg-white/20 rounded-lg backdrop-blur-md py-32">
-                    <nav className=' flex items-center flex-col justify-center mb-5'>
-                        <CustomMobileLink  href="/" title="Home" toggle={handleClick} />
-                        <CustomMobileLink  href="/abouts" title="About" toggle={handleClick} />
-                        <CustomMobileLink  href="/project" title="Projects" toggle={handleClick} />
-                    </nav>
-
-
-                    <nav className='flex items-center justify-center gap-3 flex-wrap'>
-                        <motion.a
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.9 }}
-                            href='https://www.linkedin.com/in/prashant-sharma-ab9b0a209/'
-                            target='_blank'
-                            className='text-3xl text-blue-500'
-                        >
-                            <BsLinkedin />
-                        </motion.a>
-                        <motion.a
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.9 }}
-                            href='https://github.com/Prashant-2505'
-                            target='_blank'
-                            className='text-3xl'
-                        >
-                            <BsGithub />
-                        </motion.a>
-
-                        <motion.a
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.9 }}
-                            href='https://leetcode.com/prashant_71200/'
-                            target='_blank'
-                            className='text-3xl text-yellow-500'
-                        >
-                            < SiLeetcode />
-                        </motion.a>
-
-                        <motion.a
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.9 }}
-                            href='https://www.hackerrank.com/sharmaprashant23'
-                            target='_blank'
-                            className='text-3xl text-green-500'
-                        >
-                            < SiHackerrank />
-                        </motion.a>
-
-                        <motion.a
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.9 }}
-                            target='_blank'
-                            className={`text-3xl flex justify-center items-center gap-3 ${theme ? 'text-[#2c3e50]' : 'text-[#f7f1e3]'} cursor-pointer ml-9`}
-                            onClick={() => setTheme(prevTheme => !prevTheme)}
-                        >
-                            |{theme ? <BsFillSunFill /> : <BsFillMoonStarsFill />}
-
-                        </motion.a>
-
-                    </nav>
-                </motion.div>
-                : null
-            }
-
-
-            <div className='absolute left-[50%] top-2 translate-x-[-50%]'>
-                <Logo />
-            </div>
-
-        </header>
-    )
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line/80 pt-5">
+                <div className="flex items-center gap-2">
+                  {PROFILE.socials.map((social) => {
+                    const Icon = SOCIAL_ICONS[social.name];
+                    return (
+                      <a
+                        key={social.name}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-line/80 bg-surface text-ink-secondary transition-colors hover:text-ink"
+                      >
+                        {Icon ? <Icon className="h-[18px] w-[18px]" /> : null}
+                      </a>
+                    );
+                  })}
+                </div>
+                <a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary px-4 py-2.5 text-sm"
+                >
+                  Resume
+                </a>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 };
 
 export default Navbar;

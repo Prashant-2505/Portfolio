@@ -1,57 +1,21 @@
-'use client'
-import React from 'react'
-import { motion } from 'framer-motion'
+'use client';
 
-const quote = {
-    initial: {
-        opacity: 0
-    },
-    animate: {
-        opacity: 1,
-        transition: {
-            delay: 0.5,
-            staggerChildren:0.08
-        }
-    }
-}
+import React from 'react';
+import { motion } from 'framer-motion';
 
-const singleWord = {
-    initial: {
-        opacity: 1,
-        y:50
-    },
-    animate: {
-        opacity: 1,
-        y:0,
-        transition: {
-            duration:1
-        }
-    }
-}
+const AnimatedText = ({ text, className = '', as = 'h1', delay = 0 }) => {
+  const Tag = motion[as] || motion.h1;
 
-const AnimatedText = ({ text, className = "" }) => {
+  return (
+    <Tag
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`font-display font-bold tracking-tight text-ink ${className}`}
+    >
+      {text}
+    </Tag>
+  );
+};
 
-    
-
-    return (
-        <div className='w-full mx-auto py-2 flex items-center justify-normal text-left overflow-hidden'>
-            <motion.h1
-                variants={quote}
-                initial="initial"
-                animate="animate"
-                className={` inline-block w-full text-[#2c3e50] font-bold capitalize   ${className}`}>
-                {text.split(" ").map((word, index) =>
-                (
-                    <motion.span key={word + '-' + index}
-                        className=' inline-block '
-                        variants={singleWord}
-                    >
-                        {word}&nbsp;
-                    </motion.span>
-                ))}
-            </motion.h1>
-        </div>
-    )
-}
-
-export default AnimatedText
+export default AnimatedText;
