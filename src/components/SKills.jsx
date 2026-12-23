@@ -1,193 +1,81 @@
-import React, { useRef } from 'react';
-import AnimatedText from './AnimatedText';
-import Image from 'next/image';
-import js from '../../public/icons/js.png';
-import react from '../../public/icons/react.png';
-import next from '../../public/icons/next.png';
-import mongo from '../../public/icons/mongo.png';
-import firebase from '../../public/icons/firebase.png';
-import sql from '../../public/icons/sql.png';
-import bootstrap from '../../public/icons/bootstrap.png';
-import tailwind from '../../public/icons/tailwind.png';
-import node from '../../public/icons/node.png';
-import express from '../../public/icons/express.png';
-import c from '../../public/icons/c++.png';
+'use client';
+
+import React from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { useThemeContext } from '@/app/context/theme';
+import {
+  FiCode,
+  FiServer,
+  FiDatabase,
+  FiLayout,
+  FiTool,
+} from 'react-icons/fi';
+import { SKILL_CATEGORIES } from '@/data/portfolio';
+
+const ICON_MAP = {
+  languages: FiCode,
+  backend: FiServer,
+  databases: FiDatabase,
+  frontend: FiLayout,
+  testing: FiTool,
+};
 
 const Skills = ({ skillsRef }) => {
+  return (
+    <section
+      id="skills"
+      ref={skillsRef}
+      className="scroll-mt-24 py-16 sm:py-20"
+    >
+      <div className="mb-10 max-w-2xl space-y-2.5">
+        <p className="section-eyebrow">Technical Stack</p>
+        <h2 className="section-heading">Skills &amp; Tooling</h2>
+        <p className="text-base leading-relaxed text-ink-secondary">
+          Technologies I use daily to design, build, test, and observe production backend
+          systems and full-stack web applications.
+        </p>
+      </div>
 
-    const { theme } = useThemeContext()
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {SKILL_CATEGORIES.map((category, index) => {
+          const Icon = ICON_MAP[category.id] || FiCode;
+          const isWide = category.id === 'testing';
 
-    const skills = `
-        h-[4rem] 
-        w-[4rem]  
-        bg-gray-300 
-        px-3
-        py-3
-        text-white 
-        rounded-tl-3xl 
-        rounded-tr-3xl
-        rounded-bl-3xl
-        rounded-br-3xl
-        cursor-pointer
-    `;
-
-
-
-    return (
-        <div className='w-full min-h-[100vh] my-4 pt-[13vh]
-       
-        '
-
-            ref={skillsRef}>
-            <AnimatedText
-                className={`!text-5xl text-center ${!theme ? 'text-[#f7f1e3]' : ''}`}
-                text="Skills"
-            />
-            <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{
-                    opacity: 1,
-                    transition: {
-                        delay: 0.5,
-                    }
-                }}
-                className="w-full relative flex flex-col items-center justify-center rounded-full "
+          return (
+            <motion.article
+              key={category.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              className={`surface-card flex flex-col p-6 ${isWide ? 'md:col-span-2' : ''}`}
             >
-                <motion.div
-                    whileHover={{ scale: 1.3 }}
-
-                    className="flex flex-col items-center justify-evenly pt-5 ">
-                    <div >
-                        <Image src={react} alt="react js" />
-                    </div>
-                    <p>React js</p>
-                </motion.div>
-
-
-
-                {/* bootstrap taiwind */}
-                <div className="w-[50%] flex items-center justify-evenly pt-5 text-center">
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={bootstrap} alt="Bootstrap" />
-                        </div>
-                        <p>Bootstrap</p>
-                    </motion.div>
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={tailwind} alt="Firebase" />
-                        </div>
-                        <p>Tailwind css</p>
-                    </motion.div>
+              <div className="mb-4 flex items-start gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-accent">
+                  <Icon className="h-5 w-5" />
                 </div>
-
-
-                {/* js,mongo...next */}
-                <div className="w-full flex items-center justify-evenly pt-5 text-center">
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={js} alt="Firebase" />
-                        </div>
-                        <p>Javascript</p>
-                    </motion.div>
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={mongo} alt="Firebase" />
-                        </div>
-                        <p>Mongo DB</p>
-                    </motion.div>
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={sql} alt="Firebase" />
-                        </div>
-                        <p>SQL</p>
-                    </motion.div>
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={firebase} alt="Firebase" />
-                        </div>
-                        <p>Firebase</p>
-                    </motion.div>
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={next} alt="Next.js" />
-                        </div>
-                        <p>Next js</p>
-                    </motion.div>
+                <div>
+                  <h3 className="font-display text-lg font-bold tracking-tight text-ink">
+                    {category.title}
+                  </h3>
+                  <p className="mt-0.5 text-sm leading-snug text-ink-muted">
+                    {category.description}
+                  </p>
                 </div>
+              </div>
 
-
-                {/* node,express */}
-                <div className="w-[50%] flex items-center justify-evenly pt-5 text-center">
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-
-                            className={skills}
-                        >
-                            <Image src={node} alt="Node.js" />
-                        </div>
-                        <p>Node js</p>
-                    </motion.div>
-                    <motion.div
-                        whileHover={{ scale: 1.3 }}
-                    >
-                        <div
-                            className={skills}
-                        >
-                            <Image src={express} alt="Express.js" />
-                        </div>
-                        <p>Express js</p>
-                    </motion.div>
-                </div>
-
-
-                {/* c++ */}
-                <motion.div
-                    whileHover={{ scale: 1.3 }}
-
-                    className="flex flex-col items-center justify-evenly pt-5 ">
-                    <div >
-                        <Image src={c} alt="C++" />
-                    </div>
-                    <p>C++</p>
-                </motion.div>
-
-            </motion.div>
-        </div>
-    );
+              <div className="flex flex-wrap gap-2 pt-1">
+                {category.items.map((skill) => (
+                  <span key={skill} className="tag-chip">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+    </section>
+  );
 };
 
 export default Skills;

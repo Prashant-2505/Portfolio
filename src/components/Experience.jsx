@@ -1,108 +1,106 @@
-import React, { useRef } from 'react'
-import { motion, useScroll } from 'framer-motion'
-import LiIcons from './LiIcons'
-import { useThemeContext } from '@/app/context/theme'
+'use client';
 
-const Details = ({ position, company, time, address, work }) => {
+import React, { useRef } from 'react';
+import { motion, useScroll } from 'framer-motion';
+import { FiCalendar, FiMapPin } from 'react-icons/fi';
+import LiIcons from './LiIcons';
+import { EXPERIENCES } from '@/data/portfolio';
 
-    const ref = useRef()
+const ExperienceItem = ({ item }) => {
+  const itemRef = useRef(null);
 
-    return <li ref={ref} className='my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-center justify-between
-    sm:w-full
-    md:w-full
-    '>
-        <LiIcons reference={ref} 
-          className=""
-        />
-        <motion.div
-            initial={{ y: 50 }}
-            whileInView={{ y: 0 }}
-            transition={{ duration: 0.5, type: 'spring' }}
-        >
-            <h3 className=' capitalize font-bold text-2xl'>
-                {position}@ <span className='text-pink-500'>{company}</span>
+  return (
+    <li ref={itemRef} className="relative pb-10 pl-0 last:pb-0 md:pl-12">
+      <LiIcons reference={itemRef} />
+      <motion.article
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="surface-card p-6 sm:p-7"
+      >
+        <div className="flex flex-col justify-between gap-2 border-b border-line/70 pb-4 sm:flex-row sm:items-start">
+          <div>
+            <h3 className="font-display text-xl font-bold tracking-tight text-ink">
+              {item.position}
             </h3>
-            <span className=' capitalize font-medium text-dark/75'>
-                {time} | {address}
-            </span>
-            <p className=' font-medium w-full'>
-                {work}
+            <p className="mt-0.5 text-base font-semibold text-accent">
+              {item.company}
             </p>
-        </motion.div>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-muted sm:flex-col sm:items-end">
+            <span className="inline-flex items-center gap-1.5">
+              <FiCalendar className="h-3.5 w-3.5" />
+              {item.time}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <FiMapPin className="h-3.5 w-3.5" />
+              {item.location}
+            </span>
+          </div>
+        </div>
+
+        <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+          {item.highlights.map((bullet, idx) => (
+            <li key={idx} className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+              />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5 flex flex-wrap gap-2 pt-1">
+          {item.tags.map((tag) => (
+            <span key={tag} className="tag-chip">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </motion.article>
     </li>
-}
+  );
+};
 
 const Experience = () => {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end center'],
+  });
 
-    const ref = useRef(null)
+  return (
+    <section id="experience" className="scroll-mt-24 py-16 sm:py-20">
+      <div className="mb-10 max-w-2xl space-y-2.5">
+        <p className="section-eyebrow">Career</p>
+        <h2 className="section-heading">Professional Experience</h2>
+        <p className="text-base leading-relaxed text-ink-secondary">
+          Shipping production distributed services, partner integrations, and workflow
+          orchestration for gold-loan fintech.
+        </p>
+      </div>
 
-    const { scrollYProgress } = useScroll({
-        ref: ref, // Use the ref of the container
-        initial: 0, // Set the initial scroll position
-        threshold: 0.5, // Adjust the threshold to trigger the animation
-    });
+      <div ref={containerRef} className="relative">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-2 left-0 top-2 hidden w-[2px] bg-line md:block"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleY: scrollYProgress }}
+          className="absolute bottom-2 left-0 top-2 hidden w-[2px] origin-top bg-accent md:block"
+        />
 
+        <ul className="flex flex-col">
+          {EXPERIENCES.map((item) => (
+            <ExperienceItem key={item.id} item={item} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
 
-    const { theme } = useThemeContext()
-
-
-
-
-    return (
-
-
-        <div className={`  w-full h-full  my-[12rem] text-center ${theme ? 'text-[#2c3e50]' : 'text-[#f7f1e3]'}
-        sm:my-[1rem] sm:text-left sm:w-full
-       
-        `}>
-            <h2 className='font-bold text-5xl mb-32 text-center'>Experience</h2>
-
-            <div
-                ref={ref}
-                className="w-[75%] mx-auto relative
-                sm:w-full
-                md:w-full
-                ">
-
-                <motion.div
-                    style={{ scaleY: scrollYProgress }}
-                    className={`absolute left-8 top-0 w-[4px] h-full ${theme ? 'bg-[#2c3e50]' : 'bg-white'} origin-top 
-                    sm:hidden 
-                    md:hidden
-                    `} />
-
-                <ul className="flex flex-col items-start justify-between
-                sm:w-full sm:p-0 sm:m-0 
-                 
-                ">
-                  
-                  <Details
-                        company="Kalagrafix"
-                        position="Frontend Developer"
-                        time="October'2023 - Current"
-                        address="Remote"
-                        work="Developed and maintained the company website and projects using HTML, CSS, JavaScript, and React, enhancing user engagement by 25%. Designed a fully responsive layout for seamless performance across multiple devices. Optimized React components to improve website performance by 30%, reducing re-renders and load times. Resolved 20+ frontend issues, increasing reliability and cutting user-reported errors by 40%."
-                    />
-                       <Details
-                        company="Mentorkart"
-                        position="Software trainee"
-                        time="August'2024 - September'2024"
-                        address="Noida"
-                        work="I maintained a SaaS Job Portal and LMS, improving system stability by 20% and resolving 15+ critical bugs and UI issues. I developed a seamless sign-up flow, domain onboarding, and profile approval process, leading to a 30% increase in user engagement on the portal. Additionally, I built and enhanced the dashboard UI for the LMS from scratch, integrated pagination, and refactored the LMS code, which reduced load times by 40% and significantly improved platform efficiency."
-                    />
-                     <Details
-                        company="GSSOC"
-                        position="Contributor"
-                        time="May'2023 - August'2023"
-                        address="Remote"
-                        work="Contributed to diverse web development projects in the GirlScript Summer of Code program, collaborating on React, Firebase, and Bootstrap projects to build dynamic and responsive user interfaces, showcasing strong problem-solving skills in a fast-paced, collaborative environment."
-                    />
-                    
-
-                </ul>
-            </div>
-        </div>
-    )
-}
-
-export default Experience
+export default Experience;
