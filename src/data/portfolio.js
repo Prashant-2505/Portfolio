@@ -7,7 +7,7 @@ export const PROFILE = {
   location: 'Bengaluru, India',
   email: 'sharmaprashant2505@gmail.com',
   phone: '+91 8447348741',
-  resumePath: '/resume.pdf',
+  resumePath: 'https://drive.google.com/drive/folders/1XsEGM2_HKc-mgBnfe3Qk1iKR1NJqbClV',
   heroHeadline: 'Building resilient backend systems & APIs that scale.',
   heroSubheading:
     'Backend engineer with 1.5 years of experience at Rupeek Fintech building distributed services across Java, Spring Boot, MongoDB, Redis, and Node.js. Focused on workflow orchestration, partner lender integrations, and production reliability.',

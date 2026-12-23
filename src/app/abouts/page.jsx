@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { FiDownload, FiArrowDown } from 'react-icons/fi';
+import { FiExternalLink, FiArrowDown } from 'react-icons/fi';
 import AnimatedText from '@/components/AnimatedText';
 import SKills from '@/components/SKills';
 import Experience from '@/components/Experience';
@@ -46,11 +46,10 @@ export default function AboutPage() {
             href={PROFILE.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            download="Prashant_Sharma_Resume.pdf"
             className="btn-primary"
           >
-            <FiDownload className="h-4 w-4" />
-            Download Resume
+            <FiExternalLink className="h-4 w-4" />
+            View Resume
           </a>
           <div className="flex flex-wrap items-center gap-2 pl-1">
             {SECTION_LINKS.map((link) => (

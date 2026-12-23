@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiDownload, FiMail, FiMapPin } from 'react-icons/fi';
+import { FiArrowRight, FiExternalLink, FiMail, FiMapPin } from 'react-icons/fi';
 import profile from '../../public/images/profile.png';
 import AnimatedText from '@/components/AnimatedText';
 import ProjectCard from '@/components/ProjectCard';
@@ -61,11 +61,10 @@ export default function Home() {
                 href={PROFILE.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Prashant_Sharma_Resume.pdf"
                 className="btn-primary"
               >
-                <FiDownload className="h-4 w-4" />
-                Download Resume
+                <FiExternalLink className="h-4 w-4" />
+                View Resume
               </a>
 
               <a href={`mailto:${PROFILE.email}`} className="btn-secondary">
