@@ -176,8 +176,8 @@ export default function Home() {
             <p className="section-eyebrow">Selected Work</p>
             <h2 className="section-heading">Featured Projects</h2>
             <p className="text-base text-ink-secondary">
-              Full-stack applications highlighted on my resume, built with Next.js, Node.js,
-              MongoDB, Socket.IO, and Firebase.
+              Full-stack and AI-powered applications built across React, Next.js, Node.js,
+              Express.js, MongoDB, Socket.IO, and Firebase.
             </p>
           </div>
           <Link
@@ -189,7 +189,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.id}

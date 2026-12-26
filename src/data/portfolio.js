@@ -174,6 +174,18 @@ export const ACHIEVEMENTS = [
 
 export const PROJECTS = [
   {
+    id: 'preploop',
+    title: 'PrepLoop',
+    category: 'Featured',
+    featured: true,
+    image: '/images/preploop.png',
+    summary:
+      'Software engineering mock interview studio featuring real reported loops from LeetCode, GeeksforGeeks, and Code360, written/code/voice answers, complete solutions, and live AI judging with rubric fallback.',
+    tech: ['React', 'Express.js', 'Firebase', 'Gemini AI', 'Cloud Run'],
+    liveUrl: 'https://preploop-815803098546.asia-east1.run.app/',
+    repoUrl: 'https://github.com/Prashant-2505/preploop',
+  },
+  {
     id: 'electromart',
     title: 'ElectroMart',
     category: 'Featured',
